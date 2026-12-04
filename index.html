@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f4ed" />
+    <meta name="description" content="專注當下，讓休息也成為節奏。簡單好用的蕃茄鐘。" />
+    <title>蕃茄鐘・專注當下</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="蕃茄鐘首頁">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>pomodoro<span class="brand-dot">.</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-button" id="settingsButton" aria-label="開啟設定" title="設定">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.7 7.7 0 0 1-1.8 1.1l-.2 1.5h-3l-.3-1.5a7.7 7.7 0 0 1-1.8-1.1l-1.4.5-1.5-2.6 1.1-.9a7.4 7.4 0 0 1 0-2.1l-1.1-.9L7.1 7.9l1.4.5a7.7 7.7 0 0 1 1.8-1.1l.3-1.5h3l.2 1.5a7.7 7.7 0 0 1 1.8 1.1l1.4-.5 1.5 2.6-1.1.9a7.4 7.4 0 0 1 0 2.1Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="pageTitle">
+          <div class="eyebrow"><span class="eyebrow-line"></span> MAKE TIME FOR WHAT MATTERS</div>
+          <h1 id="pageTitle">專注當下<span class="heading-period">，</span><br class="mobile-break" />讓節奏帶你前進<span class="heading-period">。</span></h1>
+          <p class="hero-copy">把時間切成小小的片刻，給重要的事一個開始。</p>
+        </section>
+
+        <section class="timer-card" aria-label="蕃茄鐘計時器">
+          <div class="timer-topline">
+            <div class="mode-switch" role="tablist" aria-label="計時模式">
+              <button class="mode-button active" data-mode="focus" role="tab" aria-selected="true">專注</button>
+              <button class="mode-button" data-mode="short" role="tab" aria-selected="false">短休息</button>
+              <button class="mode-button" data-mode="long" role="tab" aria-selected="false">長休息</button>
+            </div>
+            <span class="session-count"><span class="tiny-tomato" aria-hidden="true">●</span> 今日完成 <strong id="sessionCount">0</strong> 個蕃茄鐘</span>
+          </div>
+
+          <div class="timer-display" id="timerDisplay" aria-live="off">
+            <div class="timer-orbit" aria-hidden="true"><span class="timer-water"></span><span class="orbit-dot"></span></div>
+            <div class="time-value" id="timeValue">25:00</div>
+            <div class="timer-caption" id="timerCaption">準備開始專注</div>
+          </div>
+
+          <div class="timer-actions">
+            <button class="secondary-button" id="resetButton" aria-label="重設計時器">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a7.5 7.5 0 1 1 .8 4.5"/><path d="M4.5 5.5V11h5.5"/></svg>
+            </button>
+            <button class="primary-button" id="startButton"><span class="play-icon" aria-hidden="true"></span><span>開始專注</span></button>
+            <button class="secondary-button" id="skipButton" aria-label="跳過此階段" title="跳過">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 10 7-10 7V5Z"/><path d="M19 5v14"/></svg>
+            </button>
+          </div>
+
+          <div class="card-footer">
+            <span class="footer-status"><span class="status-dot"></span><span id="statusText">一切就緒，開始你的第一個蕃茄鐘</span></span>
+            <span class="keyboard-hint"><kbd>空白鍵</kbd> 開始 / 暫停</span>
+          </div>
+        </section>
+
+        <section class="bottom-grid">
+          <article class="quote-card">
+            <div class="quote-mark" aria-hidden="true">“</div>
+            <div>
+              <p class="quote-text">專注不是把所有事做完，<br />而是一次只做好一件事。</p>
+              <p class="quote-attribution"><span></span> 給此刻的你</p>
+            </div>
+            <svg class="quote-sprout" viewBox="0 0 86 90" fill="none" aria-hidden="true"><path d="M42 88c1-23 0-42 1-62" stroke="currentColor" stroke-width="2"/><path d="M43 53C25 54 13 44 11 28c16-2 30 4 32 25Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2"/><path d="M43 39C42 22 52 11 70 9c2 17-7 29-27 30Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2"/><path d="M16 31c7 5 16 12 25 20M66 13c-7 7-14 15-22 27" stroke="currentColor" stroke-width="1.5" opacity=".65"/></svg>
+          </article>
+          <article class="progress-card">
+            <div class="progress-heading"><div><div class="eyebrow small-eyebrow">YOUR RHYTHM</div><h2>今日的節奏</h2></div><span class="progress-date" id="progressDate"></span></div>
+            <div class="progress-visual" id="progressVisual" aria-label="今日完成進度"></div>
+            <div class="progress-legend"><span><i class="legend-dot complete-dot"></i>已完成</span><span><i class="legend-dot next-dot"></i>下一個目標</span><span class="progress-total"><strong id="progressCount">0</strong> / 8</span></div>
+          </article>
+        </section>
+
+        <footer class="page-footer"><span>慢慢來，也是在前進。</span><span class="footer-separator">✳</span><span>一個蕃茄鐘，從現在開始。</span></footer>
+      </main>
+    </div>
+
+    <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+      <form method="dialog" id="settingsForm">
+        <div class="dialog-heading"><div><div class="eyebrow small-eyebrow">MAKE IT YOURS</div><h2 id="settingsTitle">自訂時間</h2></div><button class="dialog-close" value="cancel" aria-label="關閉設定">×</button></div>
+        <p class="dialog-copy">分別設定專注、短休息與長休息的時間（分鐘）。</p>
+        <label class="setting-row"><span><strong>專注時間</strong><small>可設定 1 至 90 分鐘</small></span><span class="input-wrap"><input id="focusMinutes" type="number" min="1" max="90" step="1" inputmode="numeric" required /><b>分鐘</b></span></label>
+        <label class="setting-row"><span><strong>短休息</strong><small>可設定 1 至 30 分鐘</small></span><span class="input-wrap"><input id="shortMinutes" type="number" min="1" max="30" step="1" inputmode="numeric" required /><b>分鐘</b></span></label>
+        <label class="setting-row"><span><strong>長休息</strong><small>可設定 1 至 60 分鐘</small></span><span class="input-wrap"><input id="longMinutes" type="number" min="1" max="60" step="1" inputmode="numeric" required /><b>分鐘</b></span></label>
+        <div class="dialog-actions"><button class="cancel-settings" value="cancel">取消</button><button class="save-settings" id="saveSettings" value="default">儲存設定</button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
